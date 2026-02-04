@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Crawler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Web Crawler</h1>
+            <p>Advanced web crawling with real-time analytics and visualization</p>
+        </div>
+        
+        <div class="crawler-card">
+            <div class="form-group">
+                <label><i class="fas fa-link"></i> Start URL</label>
+                <input type="text" id="urlInput" class="url-input" 
+                       value="https://example.com" 
+                       placeholder="https://example.com">
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-layer-group"></i> Crawl Depth</label>
+                <div class="depth-slider-container">
+                    <input type="range" id="depthInput" class="depth-slider" min="1" max="5" value="2">
+                    <div class="depth-labels">
+                        <span>Shallow</span>
+                        <span>Deep</span>
+                    </div>
+                    <div class="depth-value" id="depthValue">2</div>
+                </div>
+            </div>
+            
+            <div class="control-buttons">
+                <button id="crawlBtn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Start Crawling
+                </button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>
+                    <i class="fas fa-stop"></i> Stop
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-trash"></i> Clear Results
+                </button>
+            </div>
+        </div>
+        
+        <div id="statusMessage" class="status-message" style="display: none;">
+            <i class="fas fa-info-circle"></i>
+            <span id="statusText">Ready to start crawling</span>
+        </div>
+        
+        <div class="progress-bar" style="display: none;">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        
+        <div id="statsPanel" class="stats-panel" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total Pages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-value" id="statSuccess">0</div>
+                <div class="stat-label">Successful</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                <div class="stat-value" id="statFailed">0</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-server"></i></div>
+                <div class="stat-value" id="statDomains">0</div>
+                <div class="stat-label">Unique Domains</div>
+            </div>
+        </div>
+        
+        <div id="loading" class="loading" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Processing your request...</p>
+        </div>
+        
+        <div class="crawl-results" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2><i class="fas fa-list"></i> Crawl Results</h2>
+                <div class="export-buttons">
+                    <button class="export-btn" onclick="exportJSON()">
+                        <i class="fas fa-file-export"></i> Export JSON
+                    </button>
+                    <button class="export-btn" onclick="exportCSV()">
+                        <i class="fas fa-file-csv"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+            
+            <div class="results-grid" id="resultsGrid">
+                <!-- Results will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js">
+      
+    </script>
+</body>
+</html>
